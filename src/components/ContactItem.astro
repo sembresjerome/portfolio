@@ -1,0 +1,26 @@
+---
+// Source : app/components/header-footer/ContactItem.tsx
+interface Props {
+  id: number;
+  type?: 'mobile';
+  name: string;
+  title: string;
+  link: string;
+  imageLink: string;
+}
+const { id, type, name, title, link, imageLink } = Astro.props;
+const marginClass = id === 1 ? 'mb-1' : id === 4 ? 'mt-1' : 'my-1';
+const external = link.startsWith('http');
+---
+
+<a
+  href={link}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class={`${marginClass} flex w-full items-center text-primary ${
+    type === 'mobile' ? 'justify-start' : 'justify-center'
+  }`}
+>
+  <p class="me-2">{title}</p>
+  <img src={imageLink} alt={`Jérôme Sembres Portfolio | ${name} Logo`} width="20" height="20" />
+</a>

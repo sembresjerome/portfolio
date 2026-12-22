@@ -1,0 +1,20 @@
+---
+// Source : app/components/header-footer/MenuItem.tsx
+interface Props {
+  type?: 'mobile';
+  path: string;
+  title: string;
+  activeTitle: string;
+}
+const { type, path, title, activeTitle } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = current === path;
+---
+
+<a
+  href={isActive ? '#' : path}
+  data-nav={isActive ? undefined : ''}
+  class={type === 'mobile' ? 'mb-4 text-4xl text-primary sm:text-5xl' : ''}
+>
+  {isActive ? activeTitle : title}
+</a>

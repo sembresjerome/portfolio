@@ -1,49 +1,26 @@
 {
   "name": "sembresjero.me_portfolio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev -p 8999",
-    "build": "next build",
-    "start": "next start -p 8999",
-    "lint": "next lint"
+    "dev": "astro dev --port 8999",
+    "build": "astro build",
+    "preview": "astro preview --port 8999",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.0.5",
-    "@radix-ui/react-popover": "^1.0.7",
-    "@radix-ui/react-slot": "^1.0.2",
-    "@radix-ui/react-toast": "^1.1.5",
-    "accept-language": "^3.0.18",
-    "class-variance-authority": "^0.7.0",
-    "clsx": "^2.0.0",
-    "dayjs": "^1.11.10",
-    "framer-motion": "^10.16.14",
-    "i18next": "^23.6.0",
-    "i18next-browser-languagedetector": "^7.1.0",
-    "i18next-resources-to-backend": "^1.1.4",
-    "lucide-react": "^0.290.0",
-    "next": "13.5.11",
-    "react": "^18",
-    "react-cookie": "^6.1.1",
-    "react-dom": "^18",
-    "react-i18next": "^13.3.1",
-    "react-use": "^17.4.2",
-    "sharp": "^0.35.5",
-    "tailwind-merge": "^2.0.0",
-    "tailwindcss-animate": "^1.0.7",
-    "zustand": "^4.4.7"
+    "astro": "^5.18.2"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "autoprefixer": "^10.4.16",
-    "eslint": "^8",
-    "eslint-config-next": "13.5.6",
-    "postcss": "^8.4.31",
-    "prettier": "^3.1.0",
-    "prettier-plugin-tailwindcss": "^0.5.9",
-    "tailwindcss": "^3.3.5",
-    "typescript": "^5"
+    "@fontsource/instrument-serif": "^5.3.1",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.6.14",
+    "tailwindcss": "^3.4.19",
+    "tailwindcss-animate": "^1.0.7",
+    "wrangler": "^4.176.2"
   }
 }

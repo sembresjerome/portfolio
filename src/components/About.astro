@@ -1,0 +1,144 @@
+---
+// Source : app/components/about/About.tsx
+import TextButton from './TextButton.astro';
+import StackSkill from './StackSkill.astro';
+import TimelineRow from './TimelineRow.astro';
+import SkillsPopupContent from './SkillsPopupContent.astro';
+import { useTranslation, S3 } from '../i18n';
+
+interface Props {
+  lng: string;
+}
+const { lng } = Astro.props;
+const { t } = useTranslation(lng, 'about');
+const ord = ['first', 'second', 'third', 'fourth'];
+// Icônes alignées sur les libellés (l'ancien site affichait Tailwind pour Next.js, etc.).
+const skillLogos = ['react', 'next-js', 'tailwind', 'mongodb'];
+const card = 'col-span-12 h-full w-full rounded-lg border border-secondary bg-card p-8 shadow-custom shadow-primary';
+---
+
+<div class="mb-8 mt-24 h-full xl:mb-0 xl:mt-0 xl:h-screen">
+  <h1 class="mb-4 block text-6xl text-secondary xl:hidden">{t('about-page-title')}</h1>
+  <p class="mb-8 block text-secondary xl:hidden">{t('about-page-description')}</p>
+  <div class="flex h-full w-full items-center">
+    <div
+      class="grid h-fit w-full auto-rows-max grid-cols-12 grid-rows-4 items-center justify-items-center gap-4 lg:grid-rows-3 xl:grid-rows-2"
+    >
+      <div class={`${card} xl:col-span-8`}>
+        <div class="flex h-full w-full flex-col items-center">
+          <div class="flex h-full w-full grow flex-col">
+            <div class="flex h-full w-full flex-col items-stretch">
+              <h2 class="w-full text-2xl 2xl:text-3xl">{t('work-experiences-title')}</h2>
+              <div class="mb-4 flex h-full w-full grow flex-col">
+                {
+                  ord.map((o, i) => (
+                    <TimelineRow
+                      id={i + 1}
+                      last={4}
+                      title={t(`work-experiences-${o}-item-title`)}
+                      date={t(`work-experiences-${o}-item-date`)}
+                      location={t(`work-experiences-${o}-item-location`)}
+                    />
+                  ))
+                }
+              </div>
+              <p class="self-start sm:self-end">{t('work-experiences-asterisk')}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class={`${card} lg:col-span-6 xl:col-span-4`}>
+        <div class="flex h-full w-full flex-col">
+          <h2 class="w-full text-2xl 2xl:text-3xl">{t('skills-title')}</h2>
+          <div class="flex h-full w-full grow flex-col">
+            <div class="flex h-full w-full flex-col items-stretch">
+              <div class="mb-4 flex h-full w-full grow flex-col">
+                {
+                  ord.map((o, i) => (
+                    <StackSkill
+                      id={i + 1}
+                      title={t(`skills-${o}-item`)}
+                      imageLink={`${S3}/stack/sembresjero-me-stack-logo-${skillLogos[i]}.svg`}
+                    />
+                  ))
+                }
+              </div>
+              <TextButton class="self-start sm:self-end" data-skills-open>
+                {t('skills-button')}
+              </TextButton>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class={`${card} lg:col-span-6 xl:col-span-4`}>
+        <div class="flex h-full w-full flex-col">
+          <h2 class="w-full self-start justify-self-start text-2xl 2xl:text-3xl">
+            {t('languages-title')}
+          </h2>
+          <div class="flex h-full w-full grow flex-col">
+            <div class="flex h-full w-full flex-col items-stretch">
+              <div class="mb-4 flex h-full w-full grow flex-col">
+                {
+                  ord.slice(0, 3).map((o, i) => (
+                    <TimelineRow
+                      id={i + 1}
+                      last={3}
+                      title={t(`languages-${o}-item-title`)}
+                      date={t(`languages-${o}-item-level`)}
+                    />
+                  ))
+                }
+              </div>
+              <TextButton href={`/${lng}/about`} class="self-start sm:self-end">
+                {t('languages-button')}
+              </TextButton>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class={`${card} xl:col-span-8`}>
+        <div class="flex h-full w-full grow flex-col">
+          <div class="flex h-full w-full flex-col items-stretch">
+            <div class="flex h-full w-full grow flex-col">
+              <div class="flex h-full w-full flex-col items-center">
+                <h2 class="w-full text-2xl 2xl:text-3xl">{t('educations-certifications-title')}</h2>
+                <div class="mb-4 flex h-full w-full grow flex-col">
+                  {
+                    ord.map((o, i) => (
+                      <TimelineRow
+                        id={i + 1}
+                        last={4}
+                        title={t(`educations-certifications-${o}-item-title`)}
+                        date={t(`educations-certifications-${o}-item-date`)}
+                        location={t(`educations-certifications-${o}-item-location`)}
+                      />
+                    ))
+                  }
+                </div>
+                <p class="self-start sm:self-end">{t('educations-certifications-asterisk')}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fixed left-0 top-0 z-[500] h-screen w-full backdrop-blur" hidden data-skills-popup>
+  <div class="mx-auto flex h-full w-full max-w-screen-2xl items-center px-4 md:px-8 xl:px-12">
+    <div
+      class="flex h-[70vh] w-full flex-col overflow-auto rounded-lg bg-card p-8 shadow-custom shadow-secondary"
+      data-skills-panel
+    >
+      <div class="mb-4 flex w-full justify-items-stretch">
+        <h2 class="mb-0 w-full grow justify-self-start text-3xl">{t('skills-title')}</h2>
+        <button type="button" class="mb-0 justify-self-end" data-skills-close aria-label="Fermer">x</button>
+      </div>
+      <SkillsPopupContent lng={lng} />
+      <TextButton href={`/${lng}/about`} class="mt-8 self-end justify-self-end">
+        {t('languages-button')}
+      </TextButton>
+    </div>
+  </div>
+</div>

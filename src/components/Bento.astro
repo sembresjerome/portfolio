@@ -1,0 +1,130 @@
+---
+// Source : app/components/bento/Bento.tsx
+import TextButton from './TextButton.astro';
+import StackSkill from './StackSkill.astro';
+import { useTranslation, S3 } from '../i18n';
+
+interface Props {
+  lng: string;
+}
+const { lng } = Astro.props;
+const { t } = useTranslation(lng, 'home');
+const stack = (n: string) => `${S3}/stack/sembresjero-me-stack-logo-${n}.svg`;
+const front = [
+  ['front-end-stack-block-first-item', 'html-css-js'],
+  ['front-end-stack-block-second-item', 'react'],
+  ['front-end-stack-block-third-item', 'next-js'],
+  ['front-end-stack-block-fourth-item', 'tailwind'],
+];
+const back = [
+  ['back-end-stack-block-first-item', 'mongodb'],
+  ['back-end-stack-block-second-item', 'express-js'],
+  ['back-end-stack-block-third-item', 'prisma'],
+  ['back-end-stack-block-fourth-item', 'vercel'],
+];
+---
+
+<div class="mb-8 mt-24 h-full xl:mb-0 xl:mt-0 xl:h-screen">
+  <div class="flex h-full items-center">
+    <div
+      class="grid h-full w-full auto-rows-max grid-cols-12 grid-rows-6 items-center justify-items-center gap-4 md:grid-rows-3 xl:grid-rows-2 xl:py-24 2xl:max-h-[85vh]"
+    >
+      <div
+        class="col-span-12 row-span-1 h-full w-full rounded-lg border border-secondary bg-card p-6 shadow-custom shadow-primary md:col-span-6 lg:col-span-8 xl:col-span-5 2xl:p-8"
+      >
+        <div class="flex h-full w-full flex-col items-stretch justify-items-stretch">
+          <h1 class="grow text-7xl lg:text-8xl xl:text-7xl 2xl:text-8xl">
+            {t('intro-block-title')}
+          </h1>
+          <TextButton
+            href="https://youtu.be/96z1N042z20?si=DKMCMCk0Frr57pnL"
+            target="_blank"
+            class="self-end justify-self-end"
+          >
+            {t('intro-block-button')}
+          </TextButton>
+        </div>
+      </div>
+      <div
+        class="col-span-12 row-span-1 h-full w-full rounded-lg bg-profile-picture bg-cover bg-center shadow-custom shadow-primary md:col-span-6 md:col-start-7 lg:col-span-4 lg:col-start-9 xl:col-span-3 xl:col-start-6"
+      >
+      </div>
+      <div
+        class="col-span-12 row-span-1 h-full w-full rounded-lg border border-secondary bg-card p-6 md:col-span-6 md:col-start-7 lg:col-span-8 lg:col-start-5 xl:col-span-4 xl:col-start-9 2xl:p-8"
+      >
+        <div class="flex h-full w-full flex-col items-stretch justify-items-stretch">
+          <p
+            class="mb-8 grow self-start justify-self-start text-3xl lg:text-4xl xl:text-3xl 2xl:text-4xl"
+          >
+            {t('presentation-block-title')}
+          </p>
+          <TextButton href={`/${lng}/about`} nav class="self-end justify-self-end">
+            {t('presentation-block-button')}
+          </TextButton>
+        </div>
+      </div>
+      <div
+        class="col-span-12 row-span-1 h-full w-full rounded-lg border border-secondary bg-card p-6 shadow-custom shadow-primary md:col-span-6 md:row-start-2 lg:col-span-4 xl:col-span-3 2xl:p-8"
+      >
+        <div class="flex h-full w-full flex-col items-center">
+          <div class="flex w-full items-center justify-items-stretch">
+            <h2 class="mb-2 grow justify-self-start text-2xl 2xl:mb-4 2xl:text-3xl">
+              {t('front-end-stack-block-title')}
+            </h2>
+            <TextButton href={`/${lng}/about`} nav class="mb-2 justify-self-end 2xl:mb-4">
+              {t('front-end-stack-block-button')}
+            </TextButton>
+          </div>
+          <div class="flex h-full w-full grow flex-col lg:mb-8 xl:mb-4 2xl:mb-0">
+            {front.map(([key, logo], i) => <StackSkill id={i + 1} title={t(key)} imageLink={stack(logo)} />)}
+          </div>
+        </div>
+      </div>
+      <div
+        class="col-span-12 col-start-1 row-span-1 h-full w-full rounded-lg border border-secondary bg-card p-6 md:col-span-6 md:row-start-3 lg:col-span-8 xl:col-span-6 xl:col-start-4 xl:row-start-2 2xl:p-8"
+      >
+        <div class="flex h-full flex-col">
+          <div class="flex items-center">
+            <h2 class="mb-2 grow justify-self-start text-2xl 2xl:mb-4 2xl:text-3xl">
+              {t('last-project-block-title')}
+            </h2>
+            <TextButton href={`/${lng}/projects`} nav class="mb-2 justify-self-end 2xl:mb-4">
+              {t('last-project-block-button')}
+            </TextButton>
+          </div>
+          <a
+            href="https://www.guessthesneakers.com"
+            class="group relative block h-full w-full grow overflow-hidden rounded-lg"
+          >
+            <img
+              src={`${S3}/projets/guessthesneakers/sembresjero-me-cover-projet-guessthesneakers.webp`}
+              class="absolute h-full w-full rounded-lg object-cover transition group-hover:scale-110 group-hover:cursor-pointer group-hover:duration-500 group-hover:ease-in-out"
+              alt="Jérôme Sembres Portfolio - Last Project"
+              loading="lazy"
+            />
+            <div class="absolute flex h-full items-end p-4 group-hover:cursor-pointer sm:p-8">
+              <h3 class="mb-0 text-xl text-secondary sm:text-2xl">{t('last-project-title')}</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div
+        class="col-span-12 row-span-1 h-full w-full rounded-lg border border-secondary bg-card p-6 shadow-custom shadow-primary md:col-span-6 md:col-start-7 lg:col-span-4 lg:col-start-9 xl:col-span-3 xl:col-start-10 2xl:p-8"
+      >
+        <div class="flex h-full w-full flex-col items-center">
+          <div class="flex w-full items-center justify-items-stretch">
+            <h2 class="mb-2 grow justify-self-start text-2xl 2xl:mb-4 2xl:text-3xl">
+              {t('back-end-stack-block-title')}
+            </h2>
+            <TextButton href={`/${lng}/about`} nav class="mb-2 justify-self-end 2xl:mb-4">
+              {t('back-end-stack-block-button')}
+            </TextButton>
+          </div>
+          <div class="mb-8 flex h-full w-full grow flex-col xl:mb-4 2xl:mb-0">
+            {back.map(([key, logo], i) => <StackSkill id={i + 1} title={t(key)} imageLink={stack(logo)} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

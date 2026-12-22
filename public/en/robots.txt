@@ -1,0 +1,9 @@
+# Config
+User-Agent: *
+Allow: /
+
+# Host
+Host: https://www.sembresjero.me/en
+
+# Sitemap
+Sitemap: https://www.sembresjero.me/en/sitemap.xml

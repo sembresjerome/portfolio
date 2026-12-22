@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Projects from '../../components/Projects.astro';
+import { languages, type Lng } from '../../i18n';
+
+export function getStaticPaths() {
+  return languages.map((lng) => ({ params: { lng } }));
+}
+
+const lng = Astro.params.lng as Lng;
+---
+
+<Base lng={lng} page="projects">
+  <Projects lng={lng} />
+</Base>

@@ -1,0 +1,22 @@
+---
+// Source : WorkExperience.tsx, EducationCertification.tsx (et Language.tsx sans lieu)
+interface Props {
+  id: number;
+  last: number;
+  title: string;
+  date: string;
+  location?: string;
+}
+const { id, last, title, date, location } = Astro.props;
+const paddingClass = id === 1 ? 'pb-2' : id === last ? 'pt-2' : 'py-2';
+const borderClasses = id === last ? '' : 'border-b-2 border-accent/70';
+---
+
+<div class={`flex w-full flex-col gap-2 sm:hidden ${paddingClass} items-stretch justify-items-center ${borderClasses}`}>
+  <p>{title}</p>
+  <p class="italic">{location ? `${date} ~ ${location}` : date}</p>
+</div>
+<div class={`hidden w-full flex-row gap-8 sm:flex ${paddingClass} items-center justify-items-stretch ${borderClasses}`}>
+  <p class="grow justify-self-start">{location ? `${title} @ ${location}` : title}</p>
+  <p class="justify-self-end italic">{date}</p>
+</div>

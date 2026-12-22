@@ -1,0 +1,39 @@
+---
+// Source : app/components/projects/Projects.tsx
+import Project from './Project.astro';
+import { useTranslation, S3 } from '../i18n';
+
+interface Props {
+  lng: string;
+}
+const { lng } = Astro.props;
+const { t } = useTranslation(lng, 'projects');
+const p = (slug: string, kind: 'cover' | 'video', ext: string) =>
+  `${S3}/projets/${slug}/sembresjero-me-${kind}-projet-${slug}.${ext}`;
+const projects = [
+  { key: 'first', slug: 'coming-soon', image: `${S3}/projets/coming-soon/sembresjero-me-video-projet-coming-soon.webp` },
+  { key: 'second', slug: 'guessthesneakers', link: 'https://www.guessthesneakers.com' },
+  { key: 'fourth', slug: 'zartfilmsproduction', link: 'https://www.zartfilmsproduction.com' },
+  { key: 'third', slug: 'kotag', link: 'https://kotag.co' },
+];
+---
+
+<div class="mb-8 mt-24 h-full xl:mb-0 xl:mt-0 xl:h-screen">
+  <h1 class="mb-4 block text-6xl text-secondary xl:hidden">{t('projects-page-title')}</h1>
+  <p class="mb-8 block text-secondary xl:hidden">{t('projects-page-description')}</p>
+  <div class="flex h-full items-center">
+    <div class="grid h-fit w-full grid-cols-1 items-center justify-items-center gap-4 lg:grid-cols-2">
+      {
+        projects.map((pr) => (
+          <Project
+            title={t(`${pr.key}-project-title`)}
+            description={t(`${pr.key}-project-description`)}
+            link={pr.link}
+            imageLink={pr.image ?? p(pr.slug, 'cover', 'webp')}
+            videoLink={p(pr.slug, 'video', 'mp4')}
+          />
+        ))
+      }
+    </div>
+  </div>
+</div>

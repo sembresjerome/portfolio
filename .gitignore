@@ -1,5 +1,5 @@
 # ============================================================================
-# GITIGNORE pour Next.js + Docker
+# GITIGNORE pour Astro + Cloudflare
 # ============================================================================
 # 
 # Renommez ce fichier en .gitignore à la racine de votre projet
@@ -36,14 +36,12 @@ node_modules
 .pnp.js
 
 # ============================================================================
-# Next.js
+# Astro / Cloudflare
 # ============================================================================
 
-/.next/
-/out/
-.next
-out
-next-env.d.ts
+.astro/
+.wrangler/
+.dev.vars*
 
 # Production
 /build

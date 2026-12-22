@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# sembresjero.me
 
-## Getting Started
+Portfolio de Jérôme Sembres : site 100 % statique en [Astro](https://astro.build), hébergé sur Cloudflare.
+Le design reprend à l'identique l'ancienne version Next.js (mêmes classes Tailwind, mêmes textes).
 
-First, run the development server:
+## Développement
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:8999
+npm run build      # génère ./dist
+npx wrangler dev   # sert ./dist comme en production (http://localhost:8787)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/pages/[lng]/` : pages Accueil, Projets, À propos, générées en `/fr` et `/en`
+- `src/pages/index.astro` : redirection de `/` selon le cookie `i18next` puis la langue du navigateur (anglais par défaut)
+- `src/pages/404.astro` : renvoie les anciennes URL sans langue (ex. `/projects`) vers la bonne version
+- `src/i18n/` : traductions (JSON repris de l'ancien site) et métadonnées SEO
+- `src/components/` : composants Astro, un par composant React d'origine
+- `src/scripts/app.ts` : interactions (popover Contact, menu mobile, popup Compétences, vidéos au survol, toast de langue, rideau de transition)
+- `public/` : polices locales, favicon, robots.txt et sitemaps, `_headers` (cache)
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Déploiement Cloudflare
 
-## Learn More
+**Workers (recommandé)** — configuré dans `wrangler.jsonc` :
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx wrangler login
+npm run deploy
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Puis, dans le tableau de bord Cloudflare : Workers & Pages → `sembresjero-me` → Settings → Domains & Routes → ajouter `sembresjero.me` et `www.sembresjero.me`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+**Pages (alternative)** — connecter le repo GitHub dans Workers & Pages → Create → Pages, avec :
+- Build command : `npm run build`
+- Output directory : `dist`

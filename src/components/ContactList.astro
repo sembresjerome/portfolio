@@ -1,0 +1,27 @@
+---
+import ContactItem from './ContactItem.astro';
+import { S3 } from '../i18n';
+interface Props {
+  type?: 'mobile';
+}
+const { type } = Astro.props;
+const items = [
+  { name: 'E-mail', title: 'bonjour@sembresjero.me', link: 'mailto:bonjour@sembresjero.me', icon: 'mail' },
+  { name: 'LinkedIn', title: '@jeromesembres', link: 'https://www.linkedin.com/in/jeromesembres/', icon: 'linkedin' },
+  { name: 'GitHub', title: '@sembresjero-me', link: 'https://www.github.com/sembresjero-me', icon: 'github' },
+  { name: 'Read.cv', title: '@sembresjerome', link: 'https://read.cv/sembresjerome/', icon: 'read-cv' },
+];
+---
+
+{
+  items.map((item, i) => (
+    <ContactItem
+      id={i + 1}
+      type={type}
+      name={item.name}
+      title={item.title}
+      link={item.link}
+      imageLink={`${S3}/contact/sembresjero-me-contact-logo-${item.icon}.svg`}
+    />
+  ))
+}

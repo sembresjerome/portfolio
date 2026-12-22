@@ -1,0 +1,33 @@
+---
+// Source : app/components/ui/toast.tsx + toaster.tsx (affiché après un changement de langue)
+---
+
+<div
+  class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[400px]"
+  data-toast-viewport
+>
+  <div
+    role="status"
+    hidden
+    data-toast
+    class="group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md bg-secondary p-6 pr-8 text-primary shadow-lg transition-all animate-in slide-in-from-top-full sm:slide-in-from-bottom-full"
+  >
+    <div class="grid gap-1">
+      <div class="font-nohemi text-lg" data-toast-title></div>
+      <div class="text-sm" data-toast-description></div>
+    </div>
+    <a
+      href="#"
+      data-toast-action
+      class="inline-flex h-8 shrink-0 items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-secondary ring-offset-background transition-colors hover:bg-primary/70"
+    ></a>
+    <button
+      type="button"
+      data-toast-close
+      aria-label="Fermer"
+      class="absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none group-hover:opacity-100"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+    </button>
+  </div>
+</div>

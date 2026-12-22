@@ -1,0 +1,79 @@
+---
+// Source : app/components/header-footer/MobileMenu.tsx
+import MenuItem from './MenuItem.astro';
+import ContactList from './ContactList.astro';
+import { useTranslation, S3 } from '../i18n';
+
+interface Props {
+  lng: string;
+}
+const { lng } = Astro.props;
+const { t } = useTranslation(lng, 'header');
+---
+
+<div class="fixed left-0 top-0 z-[200] h-[100svh] w-full bg-card xl:hidden" hidden data-mobile-menu>
+  <div class="flex h-full w-full flex-col gap-8">
+    <div class="grid h-[70px] w-full grid-cols-2 items-center justify-items-stretch px-4 py-4 md:px-8">
+      <a href={`/${lng}`} data-nav aria-label="Accueil">
+        <img
+          src={`${S3}/sembresjero-me-gif-logo-dark.gif`}
+          alt="Jérôme Sembres Portfolio - Logo"
+          width="30"
+          height="35"
+        />
+      </a>
+      <button type="button" class="justify-self-end" data-mobile-close aria-label="Fermer le menu">
+        <img
+          src={`${S3}/sembresjero-me-mobile-menu-icon-dark.svg`}
+          alt="Jérôme Sembres Portfolio - Mobile Menu Icon"
+          width="20"
+          height="20"
+        />
+      </button>
+    </div>
+    <div class="flex h-full w-full grow flex-col px-4 md:px-8">
+      <MenuItem
+        type="mobile"
+        path={`/${lng}`}
+        activeTitle={t('header-menu-home-item-active')}
+        title={t('header-menu-home-item')}
+      />
+      <MenuItem
+        type="mobile"
+        path={`/${lng}/projects`}
+        activeTitle={t('header-menu-projects-item-active')}
+        title={t('header-menu-projects-item')}
+      />
+      <MenuItem
+        type="mobile"
+        path={`/${lng}/about`}
+        activeTitle={t('header-menu-about-item-active')}
+        title={t('header-menu-about-item')}
+      />
+      <button
+        type="button"
+        class="mb-4 text-left text-4xl text-primary sm:text-5xl"
+        aria-expanded="false"
+        data-mobile-contact
+        data-label={t('header-menu-contact-item')}
+        data-active-label={t('header-menu-contact-item-active')}
+      >
+        {t('header-menu-contact-item')}
+      </button>
+      <div class="transition-transform" hidden data-mobile-contact-list>
+        <ContactList type="mobile" />
+      </div>
+    </div>
+    <div class="flex flex-col gap-2 px-4 pb-4 md:px-8">
+      <p class="text-2xl text-primary">{t('header-availability-text')}</p>
+      <p class="mb-0 text-2xl leading-none text-primary">{t('header-location-text')}</p>
+    </div>
+    <img
+      src={`${S3}/sembresjero-me-logo-typo-dark.svg`}
+      alt="Jérôme Sembres Portfolio - Typo"
+      width="30"
+      height="123"
+      class="fixed bottom-4 right-4 z-[251] sm:right-8 lg:right-12 xl:hidden"
+    />
+  </div>
+</div>

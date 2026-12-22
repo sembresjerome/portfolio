@@ -1,0 +1,82 @@
+---
+// Source : app/components/header-footer/Header.tsx
+import MenuItem from './MenuItem.astro';
+import ContactList from './ContactList.astro';
+import MobileMenu from './MobileMenu.astro';
+import { useTranslation, S3 } from '../i18n';
+
+interface Props {
+  lng: string;
+}
+const { lng } = Astro.props;
+const { t } = useTranslation(lng, 'header');
+---
+
+<header class="absolute top-0 z-50 h-[70px] w-full xl:fixed">
+  <nav class="h-full w-full px-4 py-4 md:px-8 xl:px-12">
+    <div class="grid grid-cols-2 items-center justify-items-stretch">
+      <div class="flex items-center space-x-12 justify-self-start">
+        <a href={`/${lng}`} data-nav aria-label="Accueil">
+          <img
+            src={`${S3}/sembresjero-me-gif-logo-light.gif`}
+            alt="Jérôme Sembres Portfolio - Logo"
+            width="30"
+            height="35"
+          />
+        </a>
+        <div class="hidden items-center space-x-12 xl:flex">
+          <MenuItem
+            path={`/${lng}`}
+            activeTitle={t('header-menu-home-item-active')}
+            title={t('header-menu-home-item')}
+          />
+          <MenuItem
+            path={`/${lng}/projects`}
+            activeTitle={t('header-menu-projects-item-active')}
+            title={t('header-menu-projects-item')}
+          />
+          <MenuItem
+            path={`/${lng}/about`}
+            activeTitle={t('header-menu-about-item-active')}
+            title={t('header-menu-about-item')}
+          />
+          <div class="relative" data-popover>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              data-popover-trigger
+              data-label={t('header-menu-contact-item')}
+              data-active-label={t('header-menu-contact-item-active')}
+              class="text-secondary"
+            >
+              {t('header-menu-contact-item')}
+            </button>
+            <div
+              role="dialog"
+              hidden
+              data-popover-content
+              class="absolute left-1/2 top-full z-50 mt-1 w-72 -translate-x-1/2 rounded-md border border-secondary bg-foreground p-4 text-primary shadow shadow-primary outline-none animate-in fade-in-0 zoom-in-95 slide-in-from-top-2"
+            >
+              <ContactList />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hidden justify-self-end xl:flex">
+        <p class="text-secondary">{t('header-availability-text')}</p>
+        <p class="mx-4 text-secondary">~</p>
+        <p class="text-secondary">{t('header-location-text')}</p>
+      </div>
+      <button type="button" class="block justify-self-end xl:hidden" data-mobile-open aria-label="Menu">
+        <img
+          src={`${S3}/sembresjero-me-mobile-menu-icon-light.svg`}
+          alt="Jérôme Sembres Portfolio - Mobile Menu Icon"
+          width="20"
+          height="20"
+        />
+      </button>
+      <MobileMenu lng={lng} />
+    </div>
+  </nav>
+</header>

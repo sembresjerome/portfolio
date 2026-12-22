@@ -1,0 +1,42 @@
+---
+// Source : app/components/projects/Project.tsx (vidéo au survol)
+interface Props {
+  title: string;
+  description: string;
+  link?: string;
+  imageLink: string;
+  videoLink: string;
+}
+const { title, description, link, imageLink, videoLink } = Astro.props;
+---
+
+<a
+  href={link ?? '#'}
+  class="relative block aspect-[3/2] w-full rounded-lg bg-card hover:cursor-pointer"
+  data-project
+>
+  <img
+    src={imageLink}
+    class="absolute h-full w-full rounded-lg object-cover transition"
+    alt={`Jérôme Sembres portfolio - ${title} project`}
+    loading="lazy"
+  />
+  <video
+    preload="none"
+    muted
+    loop
+    playsinline
+    disablepictureinpicture
+    width="100%"
+    height="100%"
+    data-src={videoLink}
+    class="absolute hidden h-full w-full rounded-lg object-cover"></video>
+  <div class="absolute flex h-full w-full items-end p-8">
+    <div>
+      <h3 class="mb-2 text-2xl uppercase text-secondary md:text-3xl lg:text-2xl xl:text-3xl">
+        {title}
+      </h3>
+      <p class="text-lg text-secondary md:text-xl lg:text-lg xl:text-xl">{description}</p>
+    </div>
+  </div>
+</a>

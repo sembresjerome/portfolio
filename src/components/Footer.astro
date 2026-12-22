@@ -1,0 +1,59 @@
+---
+// Source : app/components/header-footer/Footer.tsx
+import { useTranslation, S3 } from '../i18n';
+
+interface Props {
+  lng: string;
+}
+const { lng } = Astro.props;
+const { t } = useTranslation(lng, 'footer');
+const path = Astro.url.pathname.replace(/\/$/, '');
+const englishUrl = lng === 'en' ? path : path.replace(/^\/fr/, '/en');
+const frenchUrl = lng === 'fr' ? path : path.replace(/^\/en/, '/fr');
+const target = lng === 'en' ? frenchUrl : englishUrl;
+---
+
+<footer class="z-50 block w-full xl:fixed xl:bottom-0">
+  <img
+    src={`${S3}/sembresjero-me-logo-typo-light.svg`}
+    alt="Jérôme Sembres Portfolio - Logo Typo Light"
+    width="30"
+    height="123"
+    class="fixed -bottom-6 left-24 z-[51] hidden rotate-90 xl:block 3xl:bottom-5 3xl:left-12 3xl:rotate-0"
+  />
+  <nav class="h-full w-full px-4 py-4 md:px-8 xl:px-12">
+    <div
+      class="grid w-full grid-cols-1 items-center justify-items-stretch gap-4 md:grid-cols-2 xl:grid-cols-1"
+    >
+      <div class="block justify-self-start xl:hidden">
+        <p class="text-secondary">
+          <span data-year>{new Date().getFullYear()}</span>
+          {t('footer-menu-copyrights-text')}
+        </p>
+      </div>
+      <div class="flex items-center space-x-12 justify-self-start md:justify-self-end">
+        <a
+          class="text-secondary hover:cursor-pointer"
+          href="https://open.spotify.com/playlist/73KD3jhCJvuyGOiq9VabYY?si=72a510473aa4496a"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="me-2 animate-pulse text-sm">♫</span>
+          {t('footer-menu-playlist-item')}
+        </a>
+        <a href={target} data-lang-switch={lng === 'en' ? 'fr' : 'en'} data-undo={path}>
+          {
+            lng === 'en'
+              ? t('footer-menu-language-switcher-english-item-active')
+              : t('footer-menu-language-switcher-english-item')
+          } /{' '}
+          {
+            lng === 'fr'
+              ? t('footer-menu-language-switcher-french-item-active')
+              : t('footer-menu-language-switcher-french-item')
+          }
+        </a>
+      </div>
+    </div>
+  </nav>
+</footer>

@@ -1,0 +1,23 @@
+---
+// Anciennes URL sans langue (ex. /projects) : redirection vers la version localisée.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Jérôme Sembres</title>
+    <script is:inline>
+      (function () {
+        var p = location.pathname;
+        if (/^\/(en|fr)(\/|$)/.test(p)) { location.replace('/' + p.split('/')[1]); return; }
+        var m = document.cookie.match(/(?:^|; )i18next=(en|fr)/);
+        var l = m ? m[1] : (String(navigator.language || '').slice(0, 2) === 'fr' ? 'fr' : 'en');
+        location.replace('/' + l + (p === '/' ? '' : p));
+      })();
+    </script>
+    <style>html { background: #1c3b33; }</style>
+  </head>
+  <body></body>
+</html>

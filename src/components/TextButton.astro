@@ -1,0 +1,36 @@
+---
+// Source : app/components/ui/button.tsx, variante « text » taille par défaut
+interface Props {
+  href?: string;
+  class?: string;
+  target?: string;
+  nav?: boolean;
+  [key: string]: unknown;
+}
+const { href, class: className = '', target, nav, ...rest } = Astro.props;
+const base =
+  'inline-flex items-center justify-center rounded-md text-lg font-medium ring-offset-background transition-colors hover:cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
+const variant =
+  "text-primary relative no-underline opacity-70 hover:opacity-100 hover:after:cursor-pointer hover:after:scale-x-100 after:opacity-70 hover:after:opacity-100 after:scale-x-0 after:cursor-pointer after:content-[''] after:absolute after:w-full after:h-0.5 after:bottom-1 after:left-0 after:bg-accent after:origin-bottom-left after:transition-transform after:duration-500 after:ease-out";
+const size = 'h-9 px-px';
+const cls = `${base} ${variant} ${size} ${className}`;
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class={cls}
+      target={target}
+      rel={target === '_blank' ? 'noopener' : undefined}
+      data-nav={nav ? '' : undefined}
+      {...rest}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class={cls} {...rest}>
+      <slot />
+    </button>
+  )
+}

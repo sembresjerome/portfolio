@@ -1,0 +1,36 @@
+---
+// Racine : redirige vers /fr ou /en (cookie i18next, puis langue du navigateur, sinon anglais),
+// comme l'ancien middleware Next. Sans JavaScript, on bascule sur /en.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jérôme Sembres</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://www.sembresjero.me/en" />
+    <link rel="alternate" hreflang="fr" href="https://www.sembresjero.me/fr" />
+    <link rel="alternate" hreflang="en" href="https://www.sembresjero.me/en" />
+    <noscript><meta http-equiv="refresh" content="0; url=/en" /></noscript>
+    <script is:inline>
+      (function () {
+        var m = document.cookie.match(/(?:^|; )i18next=(en|fr)/);
+        var lng = m ? m[1] : null;
+        if (!lng) {
+          var langs = navigator.languages || [navigator.language || ''];
+          for (var i = 0; i < langs.length && !lng; i++) {
+            var l = String(langs[i]).slice(0, 2).toLowerCase();
+            if (l === 'fr' || l === 'en') lng = l;
+          }
+        }
+        location.replace('/' + (lng || 'en') + location.search + location.hash);
+      })();
+    </script>
+    <style>
+      html { background: #1c3b33; }
+    </style>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,16 @@
+---
+// Source : app/components/various/StackSkill.tsx
+interface Props {
+  id: number;
+  title: string;
+  imageLink: string;
+}
+const { id, title, imageLink } = Astro.props;
+const paddingClass = id === 1 ? 'pb-2' : id === 4 ? 'pt-2' : 'py-2';
+const borderClasses = id === 4 ? '' : 'border-b-2 border-accent/70';
+---
+
+<div class={`flex w-full ${paddingClass} items-center ${borderClasses}`}>
+  <p class="grow">{title}</p>
+  <img src={imageLink} width="25" height="25" alt={`Jérôme Sembres Portfolio | ${title} Logo`} />
+</div>

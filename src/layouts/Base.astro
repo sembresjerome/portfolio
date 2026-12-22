@@ -1,0 +1,85 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/globals.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Toaster from '../components/Toaster.astro';
+import { seoVariables, type Lng } from '../i18n';
+import { pageMeta, hreflangs, type PageKey } from '../i18n/meta';
+
+interface Props {
+  lng: Lng;
+  page: PageKey;
+}
+
+const { lng, page } = Astro.props;
+const meta = pageMeta[page][lng];
+const seo = seoVariables[lng];
+const slug = page === 'home' ? '' : `/${page}`;
+const site = 'https://www.sembresjero.me';
+const pageUrl = `${site}/${lng}${slug}`;
+---
+
+<!doctype html>
+<html lang={lng} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="application-name" content={seo.metaApplicationName} />
+    <meta name="author" content="Jérôme Sembres" />
+    <link rel="author" href="https://www.sembresjero.me" />
+    <meta name="creator" content="Jérôme Sembres" />
+    <meta name="publisher" content="Jérôme Sembres" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="referrer" content="origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    <meta name="robots" content="index, follow, nocache" />
+    <meta name="googlebot" content="index, follow, noimageindex" />
+    <link rel="canonical" href={pageUrl} />
+    {
+      (['en', 'fr'] as const).flatMap((l) =>
+        hreflangs[l].map((h) => <link rel="alternate" hreflang={h} href={`${site}/${l}${slug}`} />),
+      )
+    }
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content={seo.ogSitename} />
+    <meta property="og:locale" content={seo.ogLocales} />
+    <meta property="og:image" content={seo.ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content={seo.ogImageAlt} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={seo.ogImageUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href="/assets/fonts/Nohemi-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Arrivée depuis une navigation interne : le rideau couvre la page avant le premier rendu.
+      try {
+        if (sessionStorage.getItem('sj-transition') === '1') {
+          sessionStorage.removeItem('sj-transition');
+          document.documentElement.classList.add('sj-from-nav');
+        }
+        document.cookie = 'i18next=' + document.documentElement.lang + '; path=/; max-age=31536000; samesite=lax';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <Header lng={lng} />
+    <div class="mx-auto h-full max-w-screen-2xl px-4 md:px-8 xl:px-12">
+      <slot />
+    </div>
+    <Footer lng={lng} />
+    <div class="slide-in" data-slide-in></div>
+    <div class="slide-out" data-slide-out></div>
+    <Toaster />
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+---
+// Source : app/components/about/skills-popup/SkillsPopupContent.tsx + WebDevelopmentSkill.tsx
+import { useTranslation, S3 } from '../i18n';
+
+interface Props {
+  lng: string;
+}
+const { lng } = Astro.props;
+const { t } = useTranslation(lng, 'skills');
+const stack = (n: string) => `${S3}/stack/sembresjero-me-stack-logo-${n}.svg`;
+const ord = ['first', 'second', 'third', 'fourth', 'fifth'];
+const web = [
+  { key: 'front-end', logos: ['html-css-js', 'react', 'next-js', 'tailwind'] },
+  { key: 'back-end', logos: ['mongodb', 'express-js', 'prisma', 'vercel'] },
+  { key: 'cms', logos: ['wordpress', 'shopify', 'webflow', 'prestashop'] },
+];
+---
+
+<div class="flex grow flex-col">
+  <h3 class="text-2xl underline underline-offset-4">{t('skills-web-development-title')}</h3>
+  <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8 md:grid-cols-3 xl:mb-16">
+    {
+      web.map((col) => (
+        <div class="w-full">
+          <h4 class="text-xl">{t(`skills-web-development-${col.key}-title`)}</h4>
+          {col.logos.map((logo, i) => {
+            const title = t(`skills-web-development-${col.key}-${ord[i]}-item`);
+            return (
+              <div class="mb-0.5 flex w-full items-center">
+                <p class="me-2">{title}</p>
+                <img src={stack(logo)} width="20" height="20" alt={`Jérôme Sembres Portfolio | ${title} Logo`} />
+              </div>
+            );
+          })}
+        </div>
+      ))
+    }
+  </div>
+  <div class="grid grid-cols-3 gap-8">
+    <div class="col-span-3 md:col-span-2">
+      <h3 class="mb-4 text-2xl underline underline-offset-4">{t('skills-others-title')}</h3>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8">
+        {
+          ['marketing', 'project-management'].map((g) => (
+            <div class="w-full">
+              <h4 class="text-xl">{t(`skills-others-${g}-title`)}</h4>
+              {ord.map((o) => <p>{t(`skills-others-${g}-${o}-item`)}</p>)}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="col-span-3 md:col-span-1">
+      <h3 class="mb-4 text-2xl underline underline-offset-4">{t('skills-soft-title')}</h3>
+      {ord.map((o) => <p>{t(`skills-soft-${o}-item`)}</p>)}
+    </div>
+  </div>
+</div>
