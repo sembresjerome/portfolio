@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --port 8999",
-    "build": "astro build",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "build:staging": "SITE_ENV=staging npm run build",
     "preview": "astro preview --port 8999",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:staging": "npm run build:staging && wrangler deploy --env staging"
   },
   "dependencies": {
     "astro": "^5.18.2"

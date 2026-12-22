@@ -22,17 +22,15 @@ npx wrangler dev   # sert ./dist comme en production (http://localhost:8787)
 - `src/scripts/app.ts` : interactions (popover Contact, menu mobile, popup Compétences, vidéos au survol, toast de langue, rideau de transition)
 - `public/` : polices locales, favicon, robots.txt et sitemaps, `_headers` (cache)
 
-## Déploiement Cloudflare
+## Déploiement Cloudflare (Workers, assets statiques)
 
-**Workers (recommandé)** — configuré dans `wrangler.jsonc` :
+| Environnement | Commande | Worker | Domaine | Indexation |
+| --- | --- | --- | --- | --- |
+| Préprod v2 | `npm run deploy:staging` | `sembresjero-me-v2` | `v2.sembresjero.me` (protégé par Cloudflare Access) | bloquée (`X-Robots-Tag` + meta `noindex`) |
+| Production | `npm run deploy` | `sembresjero-me` | `sembresjero.me` / `www` (lors de la bascule) | autorisée |
 
-```bash
-npx wrangler login
-npm run deploy
-```
+Le `noindex` n'est ajouté que par `SITE_ENV=staging` (voir `scripts/postbuild.mjs` et `src/layouts/Base.astro`) :
+un build de production ne peut pas l'embarquer.
 
-Puis, dans le tableau de bord Cloudflare : Workers & Pages → `sembresjero-me` → Settings → Domains & Routes → ajouter `sembresjero.me` et `www.sembresjero.me`.
-
-**Pages (alternative)** — connecter le repo GitHub dans Workers & Pages → Create → Pages, avec :
-- Build command : `npm run build`
-- Output directory : `dist`
+Branches : `v2` = nouvelle version en cours (préprod), `master` = site actuel (Next.js) jusqu'à la bascule.
+Ne pas fusionner `v2` dans `master` avant la bascule.

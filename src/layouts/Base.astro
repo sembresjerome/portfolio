@@ -19,6 +19,7 @@ const seo = seoVariables[lng];
 const slug = page === 'home' ? '' : `/${page}`;
 const site = 'https://www.sembresjero.me';
 const pageUrl = `${site}/${lng}${slug}`;
+const staging = process.env.SITE_ENV === 'staging';
 ---
 
 <!doctype html>
@@ -36,8 +37,16 @@ const pageUrl = `${site}/${lng}${slug}`;
     <meta name="generator" content={Astro.generator} />
     <meta name="referrer" content="origin-when-cross-origin" />
     <meta name="format-detection" content="telephone=no, address=no, email=no" />
-    <meta name="robots" content="index, follow, nocache" />
-    <meta name="googlebot" content="index, follow, noimageindex" />
+    {
+      staging ? (
+        <meta name="robots" content="noindex, nofollow, noarchive" />
+      ) : (
+        <>
+          <meta name="robots" content="index, follow, nocache" />
+          <meta name="googlebot" content="index, follow, noimageindex" />
+        </>
+      )
+    }
     <link rel="canonical" href={pageUrl} />
     {
       (['en', 'fr'] as const).flatMap((l) =>
